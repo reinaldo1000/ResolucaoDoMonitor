@@ -282,7 +282,12 @@ class VisualizadorResolucao:
 
         for largura, altura, nome in RESOLUCOES_COMUNS:
             # Mostra somente resoluções menores
-            if largura >= largura_monitor or altura >= altura_monitor:
+            # Ignora somente resoluções maiores que o monitor
+            if largura > largura_monitor or altura > altura_monitor:
+                continue
+
+            # Ignora apenas a resolução exatamente igual à atual
+            if largura == largura_monitor and altura == altura_monitor:
                 continue
 
             largura_retangulo = largura * escala
